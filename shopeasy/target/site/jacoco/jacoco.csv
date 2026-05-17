@@ -1,0 +1,7 @@
+GROUP,PACKAGE,CLASS,INSTRUCTION_MISSED,INSTRUCTION_COVERED,BRANCH_MISSED,BRANCH_COVERED,LINE_MISSED,LINE_COVERED,COMPLEXITY_MISSED,COMPLEXITY_COVERED,METHOD_MISSED,METHOD_COVERED
+shopeasy-tests,shopeasy,Product,53,37,6,6,8,12,9,3,3,3
+shopeasy-tests,shopeasy,CartItem,38,33,3,3,2,12,4,5,1,5
+shopeasy-tests,shopeasy,Order,31,26,0,0,3,9,2,4,2,4
+shopeasy-tests,shopeasy,OrderProcessor,20,76,5,13,2,20,5,6,0,2
+shopeasy-tests,shopeasy,PriceCalculator,17,65,1,11,2,8,3,8,2,3
+shopeasy-tests,shopeasy,ShoppingCart,30,228,6,28,0,41,6,23,0,12

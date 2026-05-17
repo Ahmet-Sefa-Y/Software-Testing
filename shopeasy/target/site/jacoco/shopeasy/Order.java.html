@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="tr"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Order.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">shopeasy-tests</a> &gt; <a href="index.source.html" class="el_package">shopeasy</a> &gt; <span class="el_source">Order.java</span></div><h1>Order.java</h1><pre class="source lang-java linenums">package shopeasy;
+
+import java.util.Collections;
+import java.util.List;
+import java.util.UUID;
+
+/**
+ * Immutable record of a successfully placed order.
+ *
+ * &lt;p&gt;Orders are created exclusively by {@link OrderProcessor}; client code
+ * should never construct {@code Order} objects directly.
+ */
+public class Order {
+
+    private final String orderId;
+    private final String customerId;
+    private final List&lt;CartItem&gt; items;
+    private final double total;
+
+    /**
+     * Creates a new Order (package-private — only OrderProcessor should call this).
+     */
+<span class="fc" id="L23">    Order(String customerId, List&lt;CartItem&gt; items, double total) {</span>
+<span class="fc" id="L24">        this.orderId    = UUID.randomUUID().toString();</span>
+<span class="fc" id="L25">        this.customerId = customerId;</span>
+<span class="fc" id="L26">        this.items      = Collections.unmodifiableList(items);</span>
+<span class="fc" id="L27">        this.total      = total;</span>
+<span class="fc" id="L28">    }</span>
+
+<span class="nc" id="L30">    public String getOrderId()       { return orderId; }</span>
+<span class="fc" id="L31">    public String getCustomerId()    { return customerId; }</span>
+<span class="fc" id="L32">    public List&lt;CartItem&gt; getItems() { return items; }</span>
+<span class="fc" id="L33">    public double getTotal()         { return total; }</span>
+
+    @Override
+    public String toString() {
+<span class="nc" id="L37">        return String.format(&quot;Order{id='%s', customer='%s', items=%d, total=%.2f}&quot;,</span>
+<span class="nc" id="L38">                orderId, customerId, items.size(), total);</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>
